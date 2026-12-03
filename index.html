@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080e20">
+<title>MIRAI UNIVERSE | 未来を学ぶ</title>
+<style>
+:root{--bg:#080e20;--panel:#111c34;--blue:#42baff;--cyan:#54f0e0;--text:#f2f7ff;--muted:#91a5c5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
+header{padding:17px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263653;position:sticky;top:0;background:#080e20ed;z-index:10}
+.logo{font-size:20px;font-weight:900;letter-spacing:1px}.logo span{color:var(--cyan)}
+button{cursor:pointer;font:inherit}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav button,.smallbtn{border:1px solid #304668;background:#13213c;color:white;padding:9px 13px;border-radius:10px}
+main{max-width:1150px;margin:auto;padding:24px 18px 80px}
+.hero{padding:35px 25px;border-radius:22px;background:linear-gradient(120deg,#102c55,#153d60,#13244c);border:1px solid #34577e;margin-bottom:25px}
+.hero h1{font-size:clamp(30px,6vw,52px);margin:8px 0}.hero p{color:#c6d9f5;line-height:1.8}
+.tag{color:var(--cyan);font-weight:bold;letter-spacing:3px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px}
+.stat,.card,.box{background:var(--panel);border:1px solid #273c5e;border-radius:16px;padding:17px}
+.stat strong{display:block;font-size:25px;color:var(--cyan)}.stat small{color:var(--muted)}
+h2{font-size:23px;margin:30px 0 15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{transition:.2s}.card:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.emoji{font-size:34px}.card h3{margin:12px 0 7px}.card p{color:var(--muted);font-size:14px;line-height:1.7}
+.primary{background:linear-gradient(100deg,#138cda,#18bcb9);border:0;border-radius:10px;color:white;font-weight:bold;padding:12px 17px;width:100%;margin-top:12px}
+.secondary{background:#1b3152;border:1px solid #3c5c83;color:white;padding:11px;border-radius:10px}
+.progress{height:9px;background:#263752;border-radius:20px;overflow:hidden}.progress div{height:100%;background:linear-gradient(90deg,#39b9ff,#55edcf);width:0%}
+.question{font-size:19px;line-height:1.7}.answer{display:block;width:100%;text-align:left;padding:14px;margin:10px 0;background:#172743;border:1px solid #365174;color:white;border-radius:11px}
+.answer:hover{border-color:var(--cyan)}.correct{border-color:#40d9a0;background:#123a36}.wrong{border-color:#ff7373;background:#43252e}
+#lessonContent{line-height:1.9}.lessonText{background:#172743;padding:17px;border-radius:12px;margin:15px 0}
+.hidden{display:none!important}.muted{color:var(--muted)}
+input,textarea{width:100%;padding:13px;border-radius:10px;background:#0b172c;border:1px solid #3b5377;color:white;margin:8px 0;font:inherit}
+footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid #263653}
+@media(max-width:600px){header{align-items:flex-start;gap:10px;flex-direction:column}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:12px 8px}.stat strong{font-size:20px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">MIRAI <span>UNIVERSE</span></div>
+ <nav class="nav">
+  <button onclick="home()">ホーム</button><button onclick="showProgress()">学習記録</button><button onclick="showProjects()">未来プロジェクト</button>
+ </nav>
+</header>
+<main>
+<section id="home">
+ <div class="hero">
+  <div class="tag">LEARN TODAY. CHANGE TOMORROW.</div>
+  <h1>未来は、学べる。</h1>
+  <p>知識を身につけ、考え、挑戦する。<br>ここから未来を変える学習が始まる。</p>
+  <button class="secondary" onclick="document.getElementById('subjects').scrollIntoView({behavior:'smooth'})">学習を始める →</button>
+  <div class="stats">
+   <div class="stat"><strong id="level">1</strong><small>現在のレベル</small></div>
+   <div class="stat"><strong id="points">0</strong><small>獲得ポイント</small></div>
+   <div class="stat"><strong id="completed">0</strong><small>学習完了数</small></div>
+  </div>
+ </div>
+ <h2>📚 学習分野</h2><div class="grid" id="subjects"></div>
+ <h2>🎯 今日のミッション</h2>
+ <div class="box"><h3>新しい知識を1つ身につけよう</h3><p class="muted">好きな分野を選んで学習を完了させよう。</p><div class="progress"><div id="missionBar"></div></div><p id="missionText">今日の学習：0 / 1</p></div>
+ <h2>🚀 未来への挑戦</h2>
+ <div class="grid">
+  <div class="card"><div class="emoji">💡</div><h3>発明家になろう</h3><p>世の中の問題を見つけ、新しい解決策を考えよう。</p><button class="primary" onclick="showProjects()">挑戦する</button></div>
+  <div class="card"><div class="emoji">🌏</div><h3>地球を守ろう</h3><p>環境問題について学び、未来の地球を考えよう。</p><button class="primary" onclick="openSubject('environment')">学習する</button></div>
+ </div>
+</section>
+<section id="study" class="hidden"><button class="secondary" onclick="home()">← ホームに戻る</button><h2 id="studyTitle"></h2><div id="lessonContent" class="box"></div><button class="primary" onclick="startQuiz()">理解度チェックに挑戦</button></section>
+<section id="quiz" class="hidden"><button class="secondary" onclick="home()">← ホーム</button><h2>理解度チェック</h2><div class="box"><p id="quizCount" class="muted"></p><div id="question" class="question"></div><div id="answers"></div><div id="feedback"></div></div></section>
+<section id="progressPage" class="hidden"><button class="secondary" onclick="home()">← ホーム</button><h2>📊 あなたの学習記録</h2><div class="box"><h3>現在の成長</h3><p id="recordText"></p><div class="progress"><div id="recordBar"></div></div><p class="muted">100ポイントごとにレベルアップ</p></div><h2>学習履歴</h2><div id="history" class="box"></div></section>
+<section id="projects" class="hidden"><button class="secondary" onclick="home()">← ホーム</button><h2>🚀 未来プロジェクト</h2><p class="muted">学んだことを使って、自分だけのアイデアを生み出そう。</p><div class="box"><h3>💡 未来の発明を考える</h3><p>あなたが解決したい社会の問題は何ですか？</p><input id="projectTitle" placeholder="発明の名前"><textarea id="projectIdea" rows="5" placeholder="どんな問題を解決する？どうやって実現する？"></textarea><button class="primary" onclick="saveProject()">アイデアを保存する</button><div id="projectList"></div></div></section>
+</main>
+<footer>MIRAI UNIVERSE<br><small>知識は、未来を変える力になる。</small></footer>
+<script>
+const data=[
+{id:"math",name:"数学",icon:"📐",desc:"論理的思考・計算・数学の世界",lessons:[["数学とは？","数学は、数や形、規則性を使って世界を理解する学問です。建築、宇宙開発、AIなど、あらゆる分野で活用されています。"],["割合の考え方","割合は、全体に対してどのくらいの量なのかを表します。例えば100の20%は20です。"],["確率","確率は、ある出来事が起きる可能性を数値で表したものです。0から1までの値で表せます。"]],quiz:[{q:"100の20%はいくつ？",a:["10","20","30","40"],c:1,e:"100×0.2=20です。"},{"q":"確率が必ず0以上1以下になる理由は？",a:["可能性の範囲だから","数字が小さいから","決まりがないから"],c:0,e:"確率は起こりうる可能性を0〜1で表します。"}]},
+{id:"science",name:"科学・理科",icon:"🔬",desc:"物理・化学・生物・自然の仕組み",lessons:[["科学とは？","科学は観察と実験を通じて、自然界の仕組みを調べる学問です。仮説を立て、証拠を集めて検証します。"],["光の性質","光は波としての性質を持ち、反射や屈折などの現象を起こします。"],["細胞","細胞は多くの生物の体を構成する基本単位です。"]],quiz:[{q:"生物の体を構成する基本単位は？",a:["原子","細胞","惑星"],c:1,e:"細胞は生物の体をつくる基本単位です。"},{"q":"光が鏡に当たると起きる現象は？",a:["反射","蒸発","燃焼"],c:0,e:"鏡では光が反射します。"}]},
+{id:"english",name:"英語",icon:"🌍",desc:"世界とつながる言語を学ぼう",lessons:[["英語の基本","英語は世界中で使われている言語の一つです。異なる国の人々と情報を共有するために役立ちます。"],["基本の挨拶","Helloはこんにちは、Thank youはありがとう、Good morningはおはようございますという意味です。"],["英語の語順","英語の基本的な文は主語＋動詞＋目的語の順番で構成されます。"]],quiz:[{q:"Thank you の意味は？",a:["こんにちは","ありがとう","さようなら"],c:1,e:"Thank youは感謝を表す表現です。"},{"q":"I ___ a student. に入る語は？",a:["am","are","is"],c:0,e:"Iにはamを使います。"}]},
+{id:"ai",name:"AI・人工知能",icon:"🤖",desc:"AIの仕組みと未来の技術",lessons:[["AIとは？","人工知能（AI）は、データを利用して予測、分類、文章生成などを行う技術です。医療、教育、研究などで活用されています。"],["機械学習","機械学習はデータからパターンを見つけ、予測などに利用する技術です。"],["AIと社会","AIは便利な一方、誤情報、プライバシー、公平性などについて考える必要があります。"]],quiz:[{q:"AIの学習に重要なものは？",a:["データ","色だけ","音量だけ"],c:0,e:"多くのAI技術ではデータが重要な役割を果たします。"},{"q":"AIを利用するとき大切なことは？",a:["全て信じる","情報を確認する","何も考えない"],c:1,e:"AIの出力は間違うこともあるため確認が必要です。"}]},
+{id:"programming",name:"プログラミング",icon:"💻",desc:"自分のアイデアをコードにしよう",lessons:[["プログラミングとは？","コンピューターに実行してほしい処理を命令として書くことです。Webサイト、ゲーム、アプリなどを作れます。"],["変数","変数はデータを保存するための名前付きの入れ物です。JavaScriptではletやconstを使います。"],["条件分岐","if文を使うと条件によって処理を変えることができます。"]],quiz:[{q:"JavaScriptで変数を宣言する方法は？",a:["let","print","html"],c:0,e:"letは変数の宣言に使います。"},{"q":"条件によって処理を分ける命令は？",a:["if","color","font"],c:0,e:"if文は条件分岐に使用します。"}]},
+{id:"space",name:"宇宙・天文学",icon:"🚀",desc:"惑星・銀河・宇宙開発",lessons:[["宇宙とは？","宇宙には星、惑星、銀河などがあります。地球は太陽系に属しています。"],["太陽系","太陽の周囲を8つの惑星が公転しています。地球もその一つです。"],["宇宙開発","人工衛星や探査機を利用して、宇宙や地球について調べる研究が行われています。"]],quiz:[{q:"太陽系の中心にある天体は？",a:["地球","太陽","月"],c:1,e:"太陽系の中心には太陽があります。"},{"q":"地球は太陽系の何番目の惑星？",a:["2番目","3番目","5番目"],c:1,e:"地球は太陽から3番目の惑星です。"}]},
+{id:"economy",name:"経済・金融",icon:"💰",desc:"お金・社会・ビジネスの仕組み",lessons:[["経済とは？","経済は、人々が商品やサービスを生産・交換・消費する活動全体を指します。"],["需要と供給","需要は買いたい量、供給は売りたい量です。両者の関係は価格に影響します。"],["予算管理","予算を立てることで、収入と支出のバランスを考えられます。"]],quiz:[{q:"需要とは何？",a:["買いたい量","売りたい量","税金"],c:0,e:"需要は商品やサービスを買いたい量を表します。"},{"q":"予算管理で大切なのは？",a:["支出を把握する","収入を無視する","記録しない"],c:0,e:"収入と支出を把握することが重要です。"}]},
+{id:"environment",name:"環境・地球",icon:"🌱",desc:"持続可能な社会と地球の未来",lessons:[["地球環境","地球環境は生物や人間の生活を支えています。自然環境を守ることは社会全体の課題です。"],["再生可能エネルギー","太陽光、風力、水力など、自然の力を利用するエネルギーがあります。"],["SDGs","SDGsは2030年までの持続可能な開発目標として国連で採択された17の目標です。"]],quiz:[{q:"再生可能エネルギーはどれ？",a:["石炭","太陽光","石油"],c:1,e:"太陽光は再生可能エネルギーです。"},{"q":"SDGsの目標数は？",a:["10","15","17"],c:2,e:"SDGsには17の目標があります。"}]},
+{id:"society",name:"社会・歴史",icon:"🏛️",desc:"歴史・地理・法律・社会の仕組み",lessons:[["社会を学ぶ","社会の仕組みを学ぶことで、世界の出来事や人々の生活を理解できます。"],["歴史を学ぶ理由","過去の出来事を知ることで、現在の社会がどのように作られたかを考えられます。"],["法律とは？","法律は社会の秩序や人々の権利を守るためのルールです。"]],quiz:[{q:"法律の主な役割は？",a:["社会のルールを定める","天気を変える","惑星を動かす"],c:0,e:"法律は社会のルールや権利を定めます。"},{"q":"歴史を学ぶ目的は？",a:["過去から学ぶ","未来を確実に予言する","計算する"],c:0,e:"過去を知ることで現在や未来を考えられます。"}]}
+];
+let state;
+try{state=JSON.parse(localStorage.getItem("mirai_state")||'{"points":0,"completed":[],"history":[],"projects":[]}')}catch(e){state={points:0,completed:[],history:[],projects:[]}}
+let current=null,quizIndex=0,score=0,answered=false;
+function save(){try{localStorage.setItem("mirai_state",JSON.stringify(state))}catch(e){}updateStats()}
+function updateStats(){document.getElementById("points").textContent=state.points;document.getElementById("level").textContent=Math.floor(state.points/100)+1;document.getElementById("completed").textContent=state.completed.length;document.getElementById("missionBar").style.width=state.completed.length?"100%":"0%";document.getElementById("missionText").textContent="学習完了分野："+state.completed.length}
+function hideAll(){["home","study","quiz","progressPage","projects"].forEach(x=>document.getElementById(x).classList.add("hidden"))}
+function home(){hideAll();document.getElementById("home").classList.remove("hidden");window.scrollTo(0,0)}
+function openSubject(id){current=data.find(x=>x.id===id);if(!current)return;showLesson()}
+function showLesson(){hideAll();document.getElementById("study").classList.remove("hidden");document.getElementById("studyTitle").textContent=current.icon+" "+current.name;document.getElementById("lessonContent").innerHTML=current.lessons.map((l,i)=>`<div class="lessonText"><h3>${i+1}. ${l[0]}</h3><p>${l[1]}</p></div>`).join("");window.scrollTo(0,0)}
+function startQuiz(){quizIndex=0;score=0;answered=false;hideAll();document.getElementById("quiz").classList.remove("hidden");renderQuestion()}
+function renderQuestion(){const q=current.quiz[quizIndex];document.getElementById("quizCount").textContent="問題 "+(quizIndex+1)+" / "+current.quiz.length;document.getElementById("question").textContent=q.q;document.getElementById("feedback").textContent="";document.getElementById("answers").innerHTML="";answered=false;q.a.forEach((a,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=a;b.onclick=()=>chooseAnswer(i,b);document.getElementById("answers").appendChild(b)})}
+function chooseAnswer(i,button){if(answered)return;answered=true;const q=current.quiz[quizIndex];const buttons=document.querySelectorAll(".answer");buttons[q.c].classList.add("correct");if(i===q.c)score++;else button.classList.add("wrong");document.getElementById("feedback").innerHTML="<p>"+(i===q.c?"正解！ 🎉":"もう一度覚えよう！")+"</p><p class='muted'>"+q.e+"</p>";let next=document.createElement("button");next.className="primary";next.textContent=quizIndex===current.quiz.length-1?"結果を見る":"次の問題へ";next.onclick=()=>{quizIndex++;if(quizIndex<current.quiz.length)renderQuestion();else finishQuiz()};document.getElementById("answers").appendChild(next)}
+function finishQuiz(){if(!state.completed.includes(current.id)){state.completed.push(current.id);state.points+=50}state.history.unshift({name:current.name,score,total:current.quiz.length,date:new Date().toLocaleDateString("ja-JP")});state.history=state.history.slice(0,50);save();hideAll();document.getElementById("quiz").classList.remove("hidden");document.getElementById("quizCount").textContent="学習完了";document.getElementById("question").textContent="🎉 "+current.name+" のテスト終了！";document.getElementById("answers").innerHTML="<h2>"+score+" / "+current.quiz.length+" 問正解</h2><p>初回完了時に50ポイント獲得！</p><button class='primary' onclick='home()'>ホームへ戻る</button>";document.getElementById("feedback").textContent="解説を読み直して、もう一度挑戦することもできます。"}
+function showProgress(){hideAll();document.getElementById("progressPage").classList.remove("hidden");document.getElementById("recordText").textContent="レベル "+(Math.floor(state.points/100)+1)+" ・ "+state.points+" ポイント";document.getElementById("recordBar").style.width=(state.points%100)+"%";document.getElementById("history").innerHTML=state.history.length?state.history.map(h=>`<p>${escapeHTML(h.date)}｜${escapeHTML(h.name)}｜${h.score}/${h.total} 正解</p>`).join(""):"まだ学習履歴がありません。";window.scrollTo(0,0)}
+function showProjects(){hideAll();document.getElementById("projects").classList.remove("hidden");renderProjects();window.scrollTo(0,0)}
+function saveProject(){const title=document.getElementById("projectTitle").value.trim(),idea=document.getElementById("projectIdea").value.trim();if(!title||!idea){alert("名前とアイデアを入力してください");return}state.projects.unshift({title,idea});save();renderProjects();document.getElementById("projectTitle").value="";document.getElementById("projectIdea").value=""}
+function renderProjects(){document.getElementById("projectList").innerHTML=state.projects.map(p=>`<div class="lessonText"><h3>${escapeHTML(p.title)}</h3><p>${escapeHTML(p.idea)}</p></div>`).join("")}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderSubjects(){document.getElementById("subjects").innerHTML=data.map(d=>`<div class="card"><div class="emoji">${d.icon}</div><h3>${d.name}</h3><p>${d.desc}</p><p>学習テーマ：${d.lessons.length}項目</p><button class="primary" onclick="openSubject('${d.id}')">学習を始める →</button></div>`).join("")}
+renderSubjects();updateStats();
+</script>
+</body>
+</html>
